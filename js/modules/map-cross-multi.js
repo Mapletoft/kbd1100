@@ -940,6 +940,16 @@ const crossReferenceModule = {
         this.showFeedback(false, scenario, null, true);
     },
 
+    // Defensive cleanup if the outer graded-test timer ends this module
+    // while a per-scenario countdown is still running - see test-engine.js's
+    // completeModule().
+    stop() {
+        if (this.timerInterval) {
+            clearInterval(this.timerInterval);
+            this.timerInterval = null;
+        }
+    },
+
     formatFieldName(key) {
         const names = {
             name: "Name",

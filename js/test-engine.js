@@ -111,8 +111,60 @@ const CritiCallTestEngine = {
     // Start the test
     startTest() {
         this.init();
+        this.armLeaveWarning();
         this.loadModule(0);
         this.updateProgressBar();
+    },
+
+    // Warn before an accidental tab close/refresh/navigation mid-test, since
+    // nothing before this module's last line was ever persisted anywhere
+    // until the very end of the whole test. Most browsers show their own
+    // generic wording regardless of the string passed here, but the
+    // listener existing at all is what makes them show a confirmation
+    // dialog instead of just leaving silently.
+    armLeaveWarning() {
+        this.leaveWarningHandler = (e) => {
+            if (!this.state.testInProgress) return;
+            e.preventDefault();
+            e.returnValue = '';
+        };
+        window.addEventListener('beforeunload', this.leaveWarningHandler);
+    },
+
+    disarmLeaveWarning() {
+        if (this.leaveWarningHandler) {
+            window.removeEventListener('beforeunload', this.leaveWarningHandler);
+            this.leaveWarningHandler = null;
+        }
+    },
+
+    // Writes whatever modules have been completed so far to the same
+    // document the final submission will land in, marked in_progress. If
+    // the browser never gets to completeTest() at all, this is the
+    // difference between the attempt being completely gone and a teacher
+    // being able to see how far the student actually got. Not awaited -
+    // see completeModule().
+    async savePartialProgress() {
+        try {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            await db.collection('testSubmissions')
+                .doc(user.uid)
+                .collection('tests')
+                .doc(this.state.testId)
+                .set({
+                    testId: this.state.testId,
+                    userId: user.uid,
+                    studentEmail: user.email,
+                    status: 'in_progress',
+                    startTime: this.state.startTime,
+                    lastUpdated: firebase.firestore.Timestamp.now(),
+                    modules: this.state.moduleResults
+                }, { merge: true });
+        } catch (error) {
+            console.error('Error saving partial test progress:', error);
+        }
     },
 
     // Load a specific module by index
@@ -286,8 +338,21 @@ const CritiCallTestEngine = {
     // Complete current module and move to next
     completeModule(results) {
         this.stopTimer();
-        
+
         const module = this.config.modules[this.state.currentModuleIndex];
+
+        // Defensive cleanup: a module with its own live interval/timeout
+        // (currently just multitasking's 10-minute game loop) could in
+        // principle still be running when this fires - e.g. the outer timer
+        // and the module's internal clock drifting apart under heavy
+        // throttling. If it's still ticking when the next module's content
+        // replaces this one, it would keep re-rendering on top of whatever
+        // loads next for the rest of the test. Any module that owns a timer
+        // like this exposes a stop() method; call it if present.
+        const outgoingModule = window[`${module.id}Module`];
+        if (outgoingModule && typeof outgoingModule.stop === 'function') {
+            outgoingModule.stop();
+        }
         
         // Calculate time used
         const timeUsed = module.timeLimit - this.state.timeRemaining;
@@ -334,9 +399,17 @@ const CritiCallTestEngine = {
         
         // Store results
         this.state.moduleResults[module.id] = results;
-        
+
         console.log('Module completed:', module.name, results);
-        
+
+        // Save progress after every module, not just at the very end. This
+        // is a ~2 hour, 13-module test with nothing persisted anywhere in
+        // between otherwise - a dropped connection, a laptop sleeping, an
+        // accidental refresh, or a crash at module 10 would previously wipe
+        // the entire attempt with nothing recoverable. Fire-and-forget (not
+        // awaited) so a slow/failed save never blocks the student moving on.
+        this.savePartialProgress();
+
         // Move to next module
         this.state.currentModuleIndex++;
         this.updateProgressBar();
@@ -371,12 +444,13 @@ const CritiCallTestEngine = {
     // Complete entire test
     completeTest() {
         this.state.testInProgress = false;
+        this.disarmLeaveWarning();
         const endTime = new Date();
         const totalTime = Math.floor((endTime - this.state.startTime) / 1000);
-        
+
         // Calculate overall score
         const overallScore = this.calculateOverallScore();
-        
+
         // Prepare test submission
         const testSubmission = {
             testId: this.state.testId,
@@ -384,6 +458,7 @@ const CritiCallTestEngine = {
             startTime: this.state.startTime,
             endTime: endTime,
             totalTimeSeconds: totalTime,
+            status: 'completed',
             ...overallScore,
             modules: this.state.moduleResults
         };

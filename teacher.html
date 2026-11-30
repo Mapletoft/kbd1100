@@ -582,6 +582,13 @@ async function loadCriticallResults() {
             const uid = pathParts[1];
             const modules = data.modules || {};
             const moduleList = Object.values(modules);
+            // In-progress docs (saved incrementally after each module so a
+            // crash/dropped connection mid-test doesn't erase everything -
+            // see test-engine.js's savePartialProgress) use lastUpdated
+            // instead of timestamp, and have no overallScore/passed yet.
+            const inProgress = data.status === 'in_progress';
+            const ts = data.timestamp?.toDate ? data.timestamp.toDate()
+                : (data.lastUpdated?.toDate ? data.lastUpdated.toDate() : null);
             return {
                 uid,
                 testId: d.id,
@@ -589,9 +596,10 @@ async function loadCriticallResults() {
                 attemptNumber: data.attemptNumber ?? '',
                 overallScore: data.overallScore ?? '',
                 passed: !!data.passed,
+                inProgress,
                 modulesPassed: moduleList.filter(m => m.passed).length,
                 modulesTotal: moduleList.length,
-                timestamp: data.timestamp?.toDate ? data.timestamp.toDate() : null,
+                timestamp: ts,
                 modules
             };
         });
@@ -622,13 +630,16 @@ function renderCriticallRows(rows) {
 
     for (const r of sorted) {
         const tr = document.createElement('tr');
+        if (r.inProgress) {
+            tr.style.background = '#fff8e1';
+        }
         tr.innerHTML = `
             <td>${escapeHtml(r.email || '')}</td>
             <td>${escapeHtml(r.name || 'Not Set')}</td>
             <td>#${r.attemptNumber}</td>
-            <td>${r.overallScore}%</td>
-            <td>${r.passed ? '✅ Pass' : '❌ Fail'}</td>
-            <td>${r.modulesPassed}/${r.modulesTotal}</td>
+            <td>${r.inProgress ? '—' : r.overallScore + '%'}</td>
+            <td>${r.inProgress ? `⏳ In progress (${r.modulesTotal} module${r.modulesTotal === 1 ? '' : 's'} done so far)` : (r.passed ? '✅ Pass' : '❌ Fail')}</td>
+            <td>${r.inProgress ? '—' : r.modulesPassed + '/' + r.modulesTotal}</td>
             <td>${r.timestamp ? r.timestamp.toLocaleString() : ''}</td>
             <td><button class="detail-btn" type="button">Details</button></td>
         `;

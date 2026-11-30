@@ -587,6 +587,16 @@ const memoryRecallModule = {
         this.showQuestionFeedback(correct, question);
     },
 
+    // Defensive cleanup if the outer graded-test timer ends this module
+    // while the memorize countdown is still running - see test-engine.js's
+    // completeModule().
+    stop() {
+        if (this.memoryTimer) {
+            clearInterval(this.memoryTimer);
+            this.memoryTimer = null;
+        }
+    },
+
     isAnswerCorrect(userAnswer, correctAnswer) {
         const normalize = (str) => applyMemoryStreetAbbreviations(str).toLowerCase().replace(/[^a-z0-9]/g, '');
         return normalize(userAnswer) === normalize(correctAnswer);

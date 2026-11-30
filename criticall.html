@@ -721,6 +721,13 @@
                 if (splitAttentionModule.state.cycleInterval) clearInterval(splitAttentionModule.state.cycleInterval);
                 if (splitAttentionModule.state.timerInterval) clearInterval(splitAttentionModule.state.timerInterval);
             }
+
+            // Stop the multitasking simulation outright - it runs on a 10
+            // minute clock and would otherwise keep going in the background
+            // and submit a score for an abandoned session.
+            if (typeof multitaskingModule !== 'undefined' && multitaskingModule.stop) {
+                multitaskingModule.stop();
+            }
         }
         
         // AUDIO DATA ENTRY MODULE - moved to js/modules/audio-data-entry.js

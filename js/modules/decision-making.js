@@ -288,6 +288,16 @@ const decisionMakingModule = {
         this.showFeedback(fullyCorrect, scenario, selectedServices);
     },
 
+    // Defensive cleanup if the outer graded-test timer ends this module
+    // while a per-scenario countdown is still running - see test-engine.js's
+    // completeModule().
+    stop() {
+        if (this.timerInterval) {
+            clearInterval(this.timerInterval);
+            this.timerInterval = null;
+        }
+    },
+
     arraysEqual(a, b) {
         if (a.length !== b.length) return false;
         for (let i = 0; i < a.length; i++) {
