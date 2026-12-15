@@ -10,6 +10,35 @@
 // `incorrect` variants (QuestionBank.spelling) are kept for a "watch out
 // for" tip in the practice feedback instead of being thrown away.
 
+// Audio dictation with no sentence context can't disambiguate a true
+// homophone - "weather" and "whether" sound identical, so a student who
+// guesses right has no way to actually know which one was meant until
+// after they've already answered. Found by testing: this is the one true
+// homophone collision in the 98-word bank (checked the rest by hand; things
+// like "precede"/"proceed" or "thorough"/"through" are commonly confused in
+// writing but don't actually sound alike). Gives the ambiguous word(s) a
+// short disambiguating phrase instead of the bare "spell the following
+// word" carrier everything else uses.
+const SPELLING_CONTEXT_HINTS = {
+    weather: "Spell the following word, as in today's weather forecast: weather."
+};
+
+// Several words here have a second, equally correct spelling that's a
+// regional convention rather than a different word - and sound completely
+// identical to it, so audio can't tell you which one is wanted any more
+// than it could for a true homophone. Matters specifically because this is
+// a Canadian college: Canadian English commonly accepts "licence",
+// "judgement", "acknowledgement", "jewellery", and "manoeuvre" alongside
+// the American spellings this bank happens to use, and a student shouldn't
+// be marked wrong for a spelling convention their own country teaches.
+const SPELLING_ACCEPTABLE_ALTERNATES = {
+    license: ['licence'],
+    judgment: ['judgement'],
+    acknowledgment: ['acknowledgement'],
+    jewelry: ['jewellery'],
+    maneuver: ['manoeuvre']
+};
+
 const spellingModule = {
     name: "Spelling",
     selectedWords: [],
@@ -78,7 +107,10 @@ const spellingModule = {
             </div>
         `;
 
-        buildAudioPlayerUI(this.container.querySelector('#spellingAudioSlot'), { script: `Spell the following word: ${wordData.word}.` }, {
+        const script = SPELLING_CONTEXT_HINTS[wordData.word.toLowerCase()]
+            || `Spell the following word: ${wordData.word}.`;
+
+        buildAudioPlayerUI(this.container.querySelector('#spellingAudioSlot'), { script }, {
             onEnded: () => {
                 const area = this.container.querySelector('#spellingAnswerArea');
                 area.style.display = 'block';
@@ -102,7 +134,10 @@ const spellingModule = {
         }
 
         const wordData = this.selectedWords[this.currentWord];
-        const correct = userAnswer.toLowerCase() === wordData.word.toLowerCase();
+        const typed = userAnswer.toLowerCase();
+        const target = wordData.word.toLowerCase();
+        const alternates = SPELLING_ACCEPTABLE_ALTERNATES[target] || [];
+        const correct = typed === target || alternates.includes(typed);
 
         if (correct) {
             this.results.correct++;
@@ -117,13 +152,21 @@ const spellingModule = {
         const tip = wordData.incorrect && wordData.incorrect.length
             ? wordData.incorrect[Math.floor(Math.random() * wordData.incorrect.length)]
             : null;
+        // If they used an accepted alternate (e.g. "licence" for "license"),
+        // don't show a DIFFERENT spelling as "the correct spelling" right
+        // next to a "Correct!" banner - that reads as a contradiction even
+        // though both are genuinely right.
+        const usedAlternate = correct && userAnswer.toLowerCase() !== wordData.word.toLowerCase();
 
         this.container.innerHTML = `
             <div class="scenario-feedback ${statusClass}">
                 <div class="feedback-header">
                     <h2>${statusIcon} ${correct ? 'Correct!' : 'Incorrect'}</h2>
                     ${!this.testMode ? `
-                        <h3>The correct spelling is: <strong>${wordData.word}</strong></h3>
+                        ${usedAlternate
+                            ? `<h3>Accepted - "${userAnswer}" is a valid alternate spelling of "${wordData.word}".</h3>`
+                            : `<h3>The correct spelling is: <strong>${wordData.word}</strong></h3>`
+                        }
                         ${!correct && tip ? `<p style="color: #666;">You typed: "${userAnswer}" - watch out for the common mistake "${tip}" too.</p>` : ''}
                     ` : ''}
                 </div>

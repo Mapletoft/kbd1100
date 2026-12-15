@@ -11,7 +11,7 @@ const QuestionBank = {
             address: "145 Maple Street",
             city: "Toronto",
             postalCode: "M4B 1B3",
-            emergency: "Medical - Chest Pain"
+            emergency: "Chest Pain"
         },
         {
             name: "James Rodriguez",
@@ -19,7 +19,7 @@ const QuestionBank = {
             address: "2890 Queen Street East",
             city: "Toronto",
             postalCode: "M4E 1H1",
-            emergency: "Fire - Kitchen Fire"
+            emergency: "Kitchen Fire"
         },
         {
             name: "Emily Chen",
@@ -27,7 +27,7 @@ const QuestionBank = {
             address: "67 Bloor Street West",
             city: "Toronto",
             postalCode: "M5S 1M5",
-            emergency: "Police - Break and Enter"
+            emergency: "Break and Enter"
         },
         {
             name: "Michael Thompson",
@@ -35,7 +35,7 @@ const QuestionBank = {
             address: "1234 Lakeshore Boulevard",
             city: "Mississauga",
             postalCode: "L5G 1A1",
-            emergency: "Medical - Unconscious Person"
+            emergency: "Unconscious Person"
         },
         {
             name: "Patricia O'Brien",
@@ -43,7 +43,7 @@ const QuestionBank = {
             address: "890 College Street",
             city: "Toronto",
             postalCode: "M6H 1A2",
-            emergency: "Fire - Smoke Detector Alarm"
+            emergency: "Smoke Detector Alarm"
         },
         {
             name: "David Kim",
@@ -51,7 +51,7 @@ const QuestionBank = {
             address: "445 Yonge Street",
             city: "Toronto",
             postalCode: "M5B 2H4",
-            emergency: "Police - Assault in Progress"
+            emergency: "Assault in Progress"
         },
         {
             name: "Jennifer Martinez",
@@ -59,7 +59,7 @@ const QuestionBank = {
             address: "3456 Dundas Street West",
             city: "Mississauga",
             postalCode: "L5B 1H6",
-            emergency: "Medical - Difficulty Breathing"
+            emergency: "Difficulty Breathing"
         },
         {
             name: "Robert Johnson",
@@ -67,7 +67,7 @@ const QuestionBank = {
             address: "778 King Street East",
             city: "Toronto",
             postalCode: "M5A 1M5",
-            emergency: "Fire - Car Fire"
+            emergency: "Car Fire"
         },
         {
             name: "Amanda Lee",
@@ -75,7 +75,7 @@ const QuestionBank = {
             address: "2234 Danforth Avenue",
             city: "Toronto",
             postalCode: "M4C 1K3",
-            emergency: "Police - Domestic Disturbance"
+            emergency: "Domestic Disturbance"
         },
         {
             name: "Christopher Davis",
@@ -83,7 +83,7 @@ const QuestionBank = {
             address: "567 Eglinton Avenue East",
             city: "Scarborough",
             postalCode: "M1J 2K8",
-            emergency: "Medical - Diabetic Emergency"
+            emergency: "Diabetic Emergency"
         },
         {
             name: "Lisa Anderson",
@@ -91,7 +91,7 @@ const QuestionBank = {
             address: "1890 St. Clair Avenue West",
             city: "Toronto",
             postalCode: "M6N 1K8",
-            emergency: "Fire - Building Fire"
+            emergency: "Building Fire"
         },
         {
             name: "Kevin Brown",
@@ -99,7 +99,7 @@ const QuestionBank = {
             address: "445 Bathurst Street",
             city: "Toronto",
             postalCode: "M5T 2S6",
-            emergency: "Police - Robbery"
+            emergency: "Robbery"
         },
         {
             name: "Michelle Taylor",
@@ -107,7 +107,7 @@ const QuestionBank = {
             address: "6789 Kennedy Road",
             city: "Markham",
             postalCode: "L3R 9W7",
-            emergency: "Medical - Stroke Symptoms"
+            emergency: "Stroke Symptoms"
         },
         {
             name: "Daniel Wilson",
@@ -115,7 +115,7 @@ const QuestionBank = {
             address: "234 Spadina Avenue",
             city: "Toronto",
             postalCode: "M5T 2C2",
-            emergency: "Fire - Gas Smell"
+            emergency: "Gas Smell"
         },
         {
             name: "Karen Moore",
@@ -123,7 +123,7 @@ const QuestionBank = {
             address: "1567 Finch Avenue East",
             city: "North York",
             postalCode: "M2J 2X5",
-            emergency: "Police - Missing Child"
+            emergency: "Missing Child"
         },
         {
             name: "Steven Garcia",
@@ -131,7 +131,7 @@ const QuestionBank = {
             address: "890 Major Mackenzie Drive",
             city: "Richmond Hill",
             postalCode: "L4S 1P3",
-            emergency: "Medical - Seizure"
+            emergency: "Seizure"
         },
         {
             name: "Nicole White",
@@ -139,7 +139,7 @@ const QuestionBank = {
             address: "3456 Lawrence Avenue West",
             city: "Toronto",
             postalCode: "M6A 1P1",
-            emergency: "Fire - Electrical Fire"
+            emergency: "Electrical Fire"
         },
         {
             name: "Brian Harris",
@@ -147,7 +147,7 @@ const QuestionBank = {
             address: "678 Parliament Street",
             city: "Toronto",
             postalCode: "M4X 1P8",
-            emergency: "Police - Armed Suspect"
+            emergency: "Armed Suspect"
         },
         {
             name: "Rebecca Clark",
@@ -155,7 +155,7 @@ const QuestionBank = {
             address: "2345 Highway 7",
             city: "Vaughan",
             postalCode: "L4K 1W1",
-            emergency: "Medical - Allergic Reaction"
+            emergency: "Allergic Reaction"
         },
         {
             name: "Thomas Lewis",
@@ -163,7 +163,7 @@ const QuestionBank = {
             address: "1234 Avenue Road",
             city: "Toronto",
             postalCode: "M5M 3Z5",
-            emergency: "Fire - Apartment Fire"
+            emergency: "Apartment Fire"
         },
         {
             name: "Angela Robinson",
@@ -171,7 +171,7 @@ const QuestionBank = {
             address: "567 Ossington Avenue",
             city: "Toronto",
             postalCode: "M6G 3T1",
-            emergency: "Police - Shoplifting"
+            emergency: "Shoplifting"
         },
         {
             name: "Joshua Walker",
@@ -179,7 +179,7 @@ const QuestionBank = {
             address: "8901 McCowan Road",
             city: "Markham",
             postalCode: "L3P 3J3",
-            emergency: "Medical - Heart Attack"
+            emergency: "Heart Attack"
         },
         {
             name: "Melissa Hall",
@@ -187,7 +187,7 @@ const QuestionBank = {
             address: "2345 Broadview Avenue",
             city: "Toronto",
             postalCode: "M4M 2G9",
-            emergency: "Fire - Forest Fire"
+            emergency: "Forest Fire"
         },
         {
             name: "Ryan Allen",
@@ -195,7 +195,7 @@ const QuestionBank = {
             address: "789 Dovercourt Road",
             city: "Toronto",
             postalCode: "M6H 2X2",
-            emergency: "Police - Vandalism"
+            emergency: "Vandalism"
         },
         {
             name: "Stephanie Young",
@@ -203,7 +203,7 @@ const QuestionBank = {
             address: "4567 Steeles Avenue East",
             city: "Markham",
             postalCode: "L3R 2Z1",
-            emergency: "Medical - Pregnancy Emergency"
+            emergency: "Pregnancy Emergency"
         },
         {
             name: "Justin King",
@@ -211,7 +211,7 @@ const QuestionBank = {
             address: "1890 Gerrard Street East",
             city: "Toronto",
             postalCode: "M4L 2C2",
-            emergency: "Fire - Garage Fire"
+            emergency: "Garage Fire"
         },
         {
             name: "Rachel Scott",
@@ -219,7 +219,7 @@ const QuestionBank = {
             address: "345 Christie Street",
             city: "Toronto",
             postalCode: "M6G 3B9",
-            emergency: "Police - Suspicious Person"
+            emergency: "Suspicious Person"
         },
         {
             name: "Brandon Green",
@@ -227,7 +227,7 @@ const QuestionBank = {
             address: "6789 Warden Avenue",
             city: "Markham",
             postalCode: "L6G 1A7",
-            emergency: "Medical - Drug Overdose"
+            emergency: "Drug Overdose"
         },
         {
             name: "Christina Adams",
@@ -235,7 +235,7 @@ const QuestionBank = {
             address: "2234 Roncesvalles Avenue",
             city: "Toronto",
             postalCode: "M6R 2L3",
-            emergency: "Fire - Brush Fire"
+            emergency: "Brush Fire"
         },
         {
             name: "Eric Baker",
@@ -243,7 +243,7 @@ const QuestionBank = {
             address: "890 Dufferin Street",
             city: "Toronto",
             postalCode: "M6H 4B3",
-            emergency: "Police - Noise Complaint"
+            emergency: "Noise Complaint"
         },
         {
             name: "Samantha Nelson",
@@ -251,7 +251,7 @@ const QuestionBank = {
             address: "3456 Highway 404",
             city: "Newmarket",
             postalCode: "L3Y 8Y8",
-            emergency: "Medical - Mental Health Crisis"
+            emergency: "Mental Health Crisis"
         },
         {
             name: "Anthony Carter",
@@ -259,7 +259,7 @@ const QuestionBank = {
             address: "1567 Woodbine Avenue",
             city: "Toronto",
             postalCode: "M4L 3W8",
-            emergency: "Fire - Chimney Fire"
+            emergency: "Chimney Fire"
         },
         {
             name: "Laura Mitchell",
@@ -267,7 +267,7 @@ const QuestionBank = {
             address: "678 Harbord Street",
             city: "Toronto",
             postalCode: "M6G 1H6",
-            emergency: "Police - Traffic Accident"
+            emergency: "Traffic Accident"
         },
         {
             name: "Matthew Perez",
@@ -275,7 +275,7 @@ const QuestionBank = {
             address: "7890 Bayview Avenue",
             city: "Richmond Hill",
             postalCode: "L4B 3M4",
-            emergency: "Medical - Choking"
+            emergency: "Choking"
         },
         {
             name: "Jessica Roberts",
@@ -283,7 +283,7 @@ const QuestionBank = {
             address: "2345 Bloor Street East",
             city: "Toronto",
             postalCode: "M4W 1A9",
-            emergency: "Fire - Wildfire"
+            emergency: "Wildfire"
         },
         {
             name: "Andrew Turner",
@@ -291,7 +291,7 @@ const QuestionBank = {
             address: "567 Lansdowne Avenue",
             city: "Toronto",
             postalCode: "M6H 3Y4",
-            emergency: "Police - Hit and Run"
+            emergency: "Hit and Run"
         },
         {
             name: "Sarah Phillips",
@@ -299,7 +299,7 @@ const QuestionBank = {
             address: "4567 Yonge Street",
             city: "North York",
             postalCode: "M2N 6K1",
-            emergency: "Medical - Burn Injury"
+            emergency: "Burn Injury"
         },
         {
             name: "Tyler Campbell",
@@ -307,7 +307,7 @@ const QuestionBank = {
             address: "1890 Queen Street West",
             city: "Toronto",
             postalCode: "M6R 1B1",
-            emergency: "Fire - Warehouse Fire"
+            emergency: "Warehouse Fire"
         },
         {
             name: "Megan Parker",
@@ -315,7 +315,7 @@ const QuestionBank = {
             address: "789 College Street",
             city: "Toronto",
             postalCode: "M6G 1C5",
-            emergency: "Police - Trespassing"
+            emergency: "Trespassing"
         },
         {
             name: "Jonathan Evans",
@@ -323,7 +323,7 @@ const QuestionBank = {
             address: "8901 Leslie Street",
             city: "Richmond Hill",
             postalCode: "L4B 3H2",
-            emergency: "Medical - Poisoning"
+            emergency: "Poisoning"
         },
         {
             name: "Ashley Edwards",
@@ -331,7 +331,7 @@ const QuestionBank = {
             address: "3456 Danforth Avenue",
             city: "Toronto",
             postalCode: "M4C 1L7",
-            emergency: "Fire - Oil Fire"
+            emergency: "Oil Fire"
         },
         {
             name: "Nicholas Collins",
@@ -339,7 +339,7 @@ const QuestionBank = {
             address: "567 Annette Street",
             city: "Toronto",
             postalCode: "M6P 1P9",
-            emergency: "Police - Fraud"
+            emergency: "Fraud"
         },
         {
             name: "Brittany Stewart",
@@ -347,7 +347,7 @@ const QuestionBank = {
             address: "6789 Steeles Avenue West",
             city: "Vaughan",
             postalCode: "L4L 4Y6",
-            emergency: "Medical - Broken Bone"
+            emergency: "Broken Bone"
         },
         {
             name: "Zachary Sanchez",
@@ -355,7 +355,7 @@ const QuestionBank = {
             address: "2234 Kingston Road",
             city: "Toronto",
             postalCode: "M1N 1T5",
-            emergency: "Fire - Tire Fire"
+            emergency: "Tire Fire"
         },
         {
             name: "Heather Morris",
@@ -363,7 +363,7 @@ const QuestionBank = {
             address: "890 Dundas Street West",
             city: "Toronto",
             postalCode: "M6J 1V8",
-            emergency: "Police - Harassment"
+            emergency: "Harassment"
         },
         {
             name: "Jordan Rogers",
@@ -371,7 +371,7 @@ const QuestionBank = {
             address: "4567 Elgin Mills Road",
             city: "Richmond Hill",
             postalCode: "L4S 0B3",
-            emergency: "Medical - Bleeding"
+            emergency: "Bleeding"
         },
         {
             name: "Kimberly Reed",
@@ -379,7 +379,7 @@ const QuestionBank = {
             address: "1567 St. Clair Avenue East",
             city: "Toronto",
             postalCode: "M4T 1N5",
-            emergency: "Fire - Trash Fire"
+            emergency: "Trash Fire"
         },
         {
             name: "Austin Cook",
@@ -387,7 +387,7 @@ const QuestionBank = {
             address: "678 Pape Avenue",
             city: "Toronto",
             postalCode: "M4K 3R9",
-            emergency: "Police - Theft"
+            emergency: "Theft"
         },
         {
             name: "Taylor Morgan",
@@ -395,7 +395,7 @@ const QuestionBank = {
             address: "7890 Woodbine Avenue",
             city: "Markham",
             postalCode: "L3R 5G2",
-            emergency: "Medical - Fainting"
+            emergency: "Fainting"
         },
         {
             name: "Victoria Bell",
@@ -403,7 +403,7 @@ const QuestionBank = {
             address: "2345 Sheppard Avenue East",
             city: "North York",
             postalCode: "M2J 1W8",
-            emergency: "Fire - Propane Tank Fire"
+            emergency: "Propane Tank Fire"
         }
     ],
 

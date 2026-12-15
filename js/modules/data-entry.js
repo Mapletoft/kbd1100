@@ -6,15 +6,33 @@
 // full-word street type ("Maple Street", "Queen Street East"), and this
 // module had never been exposed in the practice hub, so nobody had hit the
 // "St" vs "Street" mismatch here yet the way it surfaced in Audio Data Entry.
+// "saint" is included for the same reason, not because it's a street type -
+// several addresses use "St. Clair", where "St." reads just as plausibly as
+// an abbreviation of "Saint" as of "Street", and a student who expands it
+// to "Saint Clair" is making the same kind of reasonable call as one who
+// writes "Avenue" in full - it shouldn't fail for that alone.
 const DATA_ENTRY_STREET_TYPE_ALIASES = {
     street: 'st', avenue: 'ave', court: 'ct', drive: 'dr', road: 'rd',
     boulevard: 'blvd', lane: 'ln', place: 'pl', terrace: 'ter',
-    parkway: 'pkwy', circle: 'cir', crescent: 'cres', trail: 'trl'
+    parkway: 'pkwy', circle: 'cir', crescent: 'cres', trail: 'trl',
+    saint: 'st'
+};
+
+// Directional suffixes ("...Avenue East") are just as commonly abbreviated
+// in real addresses as street types are, but weren't normalized at all -
+// found by checking 16 of the 50 scenarios in this bank that end in East/
+// West/North/South, none of which would have accepted the single-letter
+// form.
+const DATA_ENTRY_DIRECTION_ALIASES = {
+    north: 'n', south: 's', east: 'e', west: 'w'
 };
 
 function applyDataEntryStreetAbbreviations(str) {
     let result = str;
     for (const [full, abbr] of Object.entries(DATA_ENTRY_STREET_TYPE_ALIASES)) {
+        result = result.replace(new RegExp(`\\b${full}\\b`, 'gi'), abbr);
+    }
+    for (const [full, abbr] of Object.entries(DATA_ENTRY_DIRECTION_ALIASES)) {
         result = result.replace(new RegExp(`\\b${full}\\b`, 'gi'), abbr);
     }
     return result;
