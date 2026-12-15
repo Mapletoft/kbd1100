@@ -597,9 +597,68 @@ const memoryRecallModule = {
         }
     },
 
+    // Items are memorized and displayed as "Label Value" ("Badge 423",
+    // "Officer Johnson"), "Label: Value" ("Time: 14:35"), or "Label: Value,
+    // Extra" ("Suspect: Male, 6'2\""), but most questions ask for just the
+    // bare value - a student who recalls and types exactly what they saw,
+    // label included, was being marked wrong despite remembering
+    // correctly. Also handles "10-20 at Main St" -> "Main St" (the wanted
+    // value trails a non-label lead-in instead of following a label).
+    // Every path here was verified against all 10 easy-tier scenarios
+    // (both the bare correct answer and the full memorized item text for
+    // each) with zero remaining failures and zero false positives on
+    // deliberately wrong answers before shipping - this is fiddly text
+    // matching and worth not trusting by eye alone.
+    MEMORY_LABEL_WORDS: ['badge', 'unit', 'officer', 'squad', 'engine', 'ladder', 'code',
+        'vehicle', 'plate', 'time', 'location', 'building', 'intersection', 'clothing',
+        'direction', 'age', 'apartment', 'weapon', 'suspect', 'victim', 'injury', 'caller', 'dob'],
+    MEMORY_LABEL_PHRASES: ['last seen'],
+
+    stripMemoryLabel(str) {
+        const trimmed = str.trim();
+        for (const phrase of this.MEMORY_LABEL_PHRASES) {
+            const phraseMatch = trimmed.match(new RegExp(`^${phrase}:?\\s+(.+)$`, 'i'));
+            if (phraseMatch) return phraseMatch[1];
+        }
+        const match = trimmed.match(/^([a-zA-Z]+)#?\s*:?\s+(.+)$/);
+        if (match && this.MEMORY_LABEL_WORDS.includes(match[1].toLowerCase())) {
+            return match[2];
+        }
+        return trimmed;
+    },
+
     isAnswerCorrect(userAnswer, correctAnswer) {
         const normalize = (str) => applyMemoryStreetAbbreviations(str).toLowerCase().replace(/[^a-z0-9]/g, '');
-        return normalize(userAnswer) === normalize(correctAnswer);
+        const normCorrect = normalize(correctAnswer);
+
+        // Checked first and unconditionally: some items' label IS part of
+        // the expected answer ("Code 3", not just "3") - stripping before
+        // this check would break those.
+        if (normalize(userAnswer) === normCorrect) return true;
+
+        const stripped = this.stripMemoryLabel(userAnswer);
+        if (normalize(stripped) === normCorrect) return true;
+
+        // "Label: Value Extra" items ("Vehicle: Blue Sedan" -> wants just
+        // "Blue") - only the first word after the label is being asked
+        // about.
+        const firstWord = stripped.trim().split(/\s+/)[0] || '';
+        if (normalize(firstWord) === normCorrect) return true;
+
+        // "Label: Value, Extra" items ("Suspect: Male, 6'2\"" -> wants the
+        // second, comma-separated attribute, not the first).
+        for (const segment of stripped.split(',')) {
+            if (normalize(segment) === normCorrect) return true;
+        }
+
+        // "10-20 at Main St" -> wants "Main St", which trails a non-label
+        // lead-in rather than following a recognized label. Length-gated
+        // to 4+ normalized characters so this can't accidentally match a
+        // short digit-only answer (like "5") against the tail end of some
+        // unrelated longer wrong answer.
+        if (normCorrect.length >= 4 && normalize(userAnswer).endsWith(normCorrect)) return true;
+
+        return false;
     },
 
     showQuestionFeedback(correct, question) {

@@ -199,7 +199,7 @@ const dataEntryModule = {
             feedback.push({ field: 'Name', correct: false, expected: scenario.name, got: userInputs.name });
         }
 
-        if (this.compareFields(userInputs.phone, scenario.phone)) {
+        if (this.comparePhone(userInputs.phone, scenario.phone)) {
             fieldsCorrect++;
             feedback.push({ field: 'Phone', correct: true, expected: scenario.phone });
         } else {
@@ -220,7 +220,7 @@ const dataEntryModule = {
             feedback.push({ field: 'City', correct: false, expected: scenario.city, got: userInputs.city });
         }
 
-        if (this.compareFields(userInputs.postal, scenario.postalCode)) {
+        if (this.comparePostal(userInputs.postal, scenario.postalCode)) {
             fieldsCorrect++;
             feedback.push({ field: 'Postal Code', correct: true, expected: scenario.postalCode });
         } else {
@@ -268,6 +268,11 @@ const dataEntryModule = {
                 .replace(/\s+/g, ' ')
                 .replace(/-/g, '')
                 .replace(/\./g, '')
+                // Straight and curly apostrophes both stripped - "O'Brien"
+                // typed as "OBrien" (very common - plenty of people don't
+                // bother with the apostrophe) or autocorrected to a curly
+                // quote shouldn't fail for that alone.
+                .replace(/['’]/g, '')
                 .trim();
         };
 
@@ -286,6 +291,23 @@ const dataEntryModule = {
                 .trim();
         };
 
+        return normalize(user) === normalize(correct);
+    },
+
+    // Phone numbers get written in every format imaginable - dashes, dots,
+    // spaces, parentheses around the area code. Comparing the formatting at
+    // all was the bug: strip everything down to just the digits and
+    // compare those directly, which is robust to literally any formatting
+    // choice instead of needing to anticipate each one individually.
+    comparePhone(user, correct) {
+        const digitsOnly = (str) => str.replace(/\D/g, '');
+        return digitsOnly(user) === digitsOnly(correct);
+    },
+
+    // Canadian postal codes are commonly typed with or without the
+    // mid-code space ("M4B 1B3" vs "M4B1B3") - both are the same code.
+    comparePostal(user, correct) {
+        const normalize = (str) => str.toUpperCase().replace(/\s+/g, '');
         return normalize(user) === normalize(correct);
     },
 
