@@ -358,6 +358,23 @@ const dataEntryModule = {
         this.showScenario();
     },
 
+    // Called by test-engine.js if the module's timer runs out mid-attempt -
+    // reports accuracy on however many scenarios were actually completed,
+    // same math as finish(), instead of letting the engine flatten the
+    // whole module to a hard zero.
+    getPartialResults() {
+        const accuracy = this.results.total > 0 ? (this.results.correct / this.results.total) * 100 : 0;
+        return {
+            accuracy: accuracy,
+            correctAnswers: this.results.correct,
+            totalQuestions: this.results.total,
+            totalKeystrokes: this.results.totalKeystrokes,
+            totalWords: this.results.totalWords,
+            score: accuracy,
+            individualResults: this.results.individualResults
+        };
+    },
+
     // Finish module
     finish() {
         const endTime = Date.now();

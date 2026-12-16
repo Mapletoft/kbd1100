@@ -225,6 +225,20 @@ const audioDataEntryModule = {
         });
     },
 
+    // See js/modules/data-entry.js's getPartialResults() for why this
+    // exists - test-engine.js calls it instead of zeroing the module when
+    // its timer runs out mid-attempt.
+    getPartialResults() {
+        const accuracy = this.results.individualResults.length > 0
+            ? this.results.individualResults.reduce((sum, r) => sum + r.scenarioScore, 0) / this.results.individualResults.length
+            : 0;
+        return {
+            accuracy: Math.round(accuracy),
+            correctAnswers: this.results.correct,
+            totalQuestions: this.selectedScenarios.length
+        };
+    },
+
     finish() {
         const accuracy = this.results.individualResults.length > 0
             ? this.results.individualResults.reduce((sum, r) => sum + r.scenarioScore, 0) / this.results.individualResults.length

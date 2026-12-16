@@ -319,19 +319,27 @@ const CritiCallTestEngine = {
     timeExpired() {
         this.stopTimer();
         alert('Time expired for this module. Moving to next module.');
-        
+
         // Auto-submit current module with partial results
         const currentModule = this.config.modules[this.state.currentModuleIndex];
-        
-        // Get partial results if module has a getResults function
-        let partialResults = {
-            moduleId: currentModule.id,
-            timeUsed: currentModule.timeLimit,
-            timeExpired: true,
-            score: 0,
-            accuracy: 0
-        };
-        
+        const liveModule = window[`${currentModule.id}Module`];
+
+        // Ask the module for whatever it actually got right before time ran
+        // out, instead of flatly zeroing it - a student who was accurate but
+        // too slow to finish every question previously scored identically to
+        // one who never attempted the module at all. Falls back to the old
+        // flat-zero behaviour if a module doesn't implement this yet.
+        let partialResults;
+        if (liveModule && typeof liveModule.getPartialResults === 'function') {
+            partialResults = liveModule.getPartialResults();
+        } else {
+            partialResults = { score: 0, accuracy: 0 };
+        }
+
+        partialResults.moduleId = currentModule.id;
+        partialResults.timeUsed = currentModule.timeLimit;
+        partialResults.timeExpired = true;
+
         this.completeModule(partialResults);
     },
 

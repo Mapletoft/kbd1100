@@ -384,6 +384,20 @@ const decisionMakingModule = {
         this.showScenario();
     },
 
+    // See js/modules/data-entry.js's getPartialResults() for why this
+    // exists - test-engine.js calls it instead of zeroing the module when
+    // its timer runs out mid-attempt.
+    getPartialResults() {
+        const accuracy = this.results.total > 0 ? (this.results.correct / this.results.total) * 100 : 0;
+        return {
+            accuracy: accuracy,
+            correctAnswers: this.results.correct,
+            totalQuestions: this.results.total,
+            score: accuracy,
+            details: this.results.details
+        };
+    },
+
     finish() {
         const accuracy = (this.results.correct / this.results.total) * 100;
 

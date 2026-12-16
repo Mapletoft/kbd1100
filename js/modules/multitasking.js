@@ -720,6 +720,33 @@ const multitaskingModule = {
         this.aborted = true;
     },
 
+    // See js/modules/data-entry.js's getPartialResults() for why this
+    // exists - test-engine.js calls it instead of zeroing the module when
+    // its timer runs out mid-attempt. Same math as endSimulation() below,
+    // just without stopping anything (completeModule() calls stop()
+    // separately right after this).
+    getPartialResults() {
+        const mathAccuracy = this.state.mathTotal > 0
+            ? (this.state.mathCorrect / this.state.mathTotal) * 100
+            : 100;
+        const scorePercentage = this.state.maxPossiblePoints > 0
+            ? Math.max(0, Math.min(100, (this.state.score / this.state.maxPossiblePoints) * 100))
+            : 100;
+        const callsResolved = this.state.callsCompleted + this.state.callsAbandoned;
+
+        return {
+            accuracy: scorePercentage,
+            correctAnswers: this.state.callsCompleted,
+            totalQuestions: callsResolved,
+            score: scorePercentage,
+            rawScore: this.state.score,
+            mathAccuracy: mathAccuracy,
+            callsAbandoned: this.state.callsAbandoned,
+            missedInterrupts: this.state.missedInterrupts,
+            interruptsAnswered: `${this.state.mathCorrect}/${this.state.mathTotal}`
+        };
+    },
+
     endSimulation() {
         if (this.aborted) return;
 

@@ -209,6 +209,20 @@ const listeningSkillsModule = {
         }, 1500);
     },
 
+    // See js/modules/data-entry.js's getPartialResults() for why this
+    // exists - test-engine.js calls it instead of zeroing the module when
+    // its timer runs out mid-attempt.
+    getPartialResults() {
+        const accuracy = this.results.totalQuestions > 0
+            ? (this.results.correct / this.results.totalQuestions) * 100
+            : 0;
+        return {
+            accuracy: Math.round(accuracy),
+            correctAnswers: this.results.correct,
+            totalQuestions: this.results.totalQuestions
+        };
+    },
+
     finish() {
         const accuracy = this.results.totalQuestions > 0
             ? (this.results.correct / this.results.totalQuestions) * 100
